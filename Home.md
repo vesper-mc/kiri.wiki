@@ -2,28 +2,31 @@
 
 A fast, lightweight Minecraft launcher for the terminal.
 
-> **Early release (`v0.1.0`):** tested on Linux. macOS and Windows support is experimental.
+> **Early release (`v0.1.1`):** tested on Linux. Windows and macOS support is experimental, and macOS has no prebuilt binary.
 
 ## Start here
 
 - **[Installation](Installation)** — download a release binary or build from source with Cargo.
-- **[Quick Start](Quick-Start)** — launch Minecraft in one command or use the interactive shell.
-- **[Command Reference](Command-Reference)** — complete syntax for every command and flag.
+- **[Quick Start](Quick-Start)** — launch Minecraft with one command or use the interactive shell.
+- **[Command Reference](Command-Reference)** — every command and flag.
 
 ## Highlights
 
-- **Fast and lightweight** — instant startup, shared game files across instances, minimal disk and memory overhead.
-- **Self-repairing & offline-ready** — libraries, assets, and Java runtimes are verified automatically, with full `--offline` support.
-- **Built-in mod loaders** — Fabric, Forge, Quilt, and NeoForge install automatically with no GUI installer windows.
-- **In-place migration** — switch Minecraft versions or mod loaders while keeping your worlds and planning mod upgrades.
-- **Mods & modpacks** — search and install Modrinth mods with dependencies, toggle mods on/off, and import/export `.mrpack` modpacks.
-- **Backups** — snapshot and restore worlds and shared configs (`options.txt`, `config/`, etc.).
-- **Customizable shell** — live suggestions, tab completion, history, and 27 themes (default + 26 built-in palettes + custom JSON themes).
+- **Fast and lightweight** — starts instantly and shares game files and mods between instances to save disk space.
+- **Self-repairing and offline-ready** — libraries, assets, and Java runtimes are verified on every launch, and `--offline` skips the network entirely.
+- **Built-in mod loaders** — Fabric, Forge, Quilt, and NeoForge install automatically, without separate installer windows.
+- **In-place migration** — change the Minecraft version or mod loader while keeping your worlds, with a preview of what happens to your mods.
+- **Mods, packs, and modpacks** — install mods, resource packs, shaders, and datapacks from Modrinth or from local files, and import or export `.mrpack` modpacks.
+- **Worlds and game files** — manage worlds, servers, game options, mod configs, logs, crash reports, and screenshots without opening the game folder.
+- **Backups** — snapshot and restore worlds and configs.
+- **Import from other launchers** — copy instances from the official launcher or Prism Launcher.
+- **Customizable shell** — live suggestions, tab completion, history, and 27 built-in themes, plus your own JSON themes.
 
 ## Guides
 
 - [Instances and Migration](Instances-and-Migration)
 - [Mods and Modpacks](Mods-and-Modpacks)
+- [Worlds and Game Files](Worlds-and-Game-Files)
 - [Backups](Backups)
 - [Accounts and Offline Mode](Accounts-and-Offline-Mode)
 - [Themes](Themes)

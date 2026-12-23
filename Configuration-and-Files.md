@@ -2,45 +2,51 @@
 
 ## Data directory
 
-By default, Kiri uses the OS standard data directory:
+Kiri keeps everything in one directory:
 
 - **Linux:** `~/.local/share/kiri/` (or `$XDG_DATA_HOME/kiri/`)
 - **macOS:** `~/Library/Application Support/kiri/`
-- **Windows:** `%APPDATA%\kiri\`
+- **Windows:** `%APPDATA%\kiri\data\`
 
-Override it with the `KIRI_DATA_DIR` environment variable.
+To use another directory, set the `KIRI_DATA_DIR` environment variable or `dataDir` in [`config.json`](#configjson).
 
 ## Directory layout
 
 ```text
 <data_dir>/
-├── config.json          # Optional global config
-├── theme.json           # Active CLI theme
-├── history              # Interactive shell history
+├── config.json          # Optional settings
+├── options.txt          # Optional game options for new instances
+├── theme.json           # Active theme
+├── history              # Shell history
 ├── .accounts            # Saved accounts (encrypted)
-├── login.json           # Currently selected account
+├── login.json           # Active account
 ├── cache/               # Cached manifests and temporary downloads
-├── themes/              # Custom JSON themes (+ auto-generated _example.json)
-├── versions/            # Shared vanilla version jars, JSON, and natives
-├── libraries/           # Shared Maven libraries (vanilla & loaders)
-├── assets/              # Shared asset indexes, objects, and virtual legacy assets
-├── runtimes/            # Shared Mojang Java runtimes
+├── themes/              # Custom themes and _example.json
+├── versions/            # Minecraft versions
+├── loaders/             # Mod loader profiles and installers
+├── libraries/           # Libraries for Minecraft and mod loaders
+├── assets/              # Sounds, textures, and other assets
+├── runtimes/            # Mojang Java runtimes
+├── store/               # Downloaded mods and packs, shared by all instances
 ├── backups/
-│   ├── worlds/          # Per-instance world backups
-│   └── configs/         # Shared config backups
+│   ├── worlds/          # World backups, by instance ID
+│   └── configs/         # Config backups
 └── instances/
-    └── <name>/
-        ├── instance.json
-        ├── mods.json
-        └── .minecraft/
-            ├── mods/
-            ├── saves/
-            └── resources/
+    └── <id>/
+        ├── instance.json        # Name, version, loader, and settings
+        ├── mods.json            # Mods installed by Kiri
+        ├── resourcepacks.json   # Resource packs installed by Kiri
+        ├── shaderpacks.json     # Shaders installed by Kiri
+        └── .minecraft/          # Game directory
 ```
+
+Instance folders are named after a random ID, not the instance. Instances created with `v0.1.0` keep their old folder names. To find the folder of an instance, run `kiri instance open <instance>`.
+
+Where the file system allows it, mods and packs in an instance are hard links to files in `store/`. Replace these files instead of editing them in place, or the change also affects other instances. To delete stored files that no instance uses, run `kiri clean`.
 
 ## `config.json`
 
-`config.json` is optional. All fields use `camelCase`:
+Create `config.json` in the data directory to change Kiri's defaults. Every field is optional:
 
 ```json
 {
@@ -52,16 +58,19 @@ Override it with the `KIRI_DATA_DIR` environment variable.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `defaultUsername` | string | `"Player"` | Offline username used when not logged into an account (1–16 ASCII alphanumeric or `_` characters) |
-| `defaultMemoryMib` | integer | unset | Default max heap size in MiB |
-| `dataDir` | string | OS default | Configured data directory path |
+| `defaultUsername` | string | `"Player"` | Name for offline play without an account: 1–16 letters (A–Z), digits, or `_` |
+| `defaultMemoryMib` | integer | unset | Maximum memory in MiB for instances without their own `memory` setting |
+| `dataDir` | string | unset | Another directory to keep Kiri's data in |
+
+Kiri reads `config.json` from the default data directory, or from `KIRI_DATA_DIR` if it's set. If that file contains `dataDir`, everything else is stored there.
 
 ## Environment variables
 
 | Variable | Description |
 | --- | --- |
-| `KIRI_DATA_DIR` | Override the root data directory |
-| `KIRI_MICROSOFT_CLIENT_ID` | Override the OAuth client ID used by `kiri account add` |
-| `JAVA_HOME` | Inspected when discovering local Java installations |
-| `PATH` | Inspected when discovering local Java installations |
-| `COLUMNS` | Terminal width hint for the download progress bar (default `80`) |
+| `KIRI_DATA_DIR` | Use another data directory |
+| `KIRI_MICROSOFT_CLIENT_ID` | Use your own client ID for `kiri account add` |
+| `VISUAL`, `EDITOR` | Editor for `kiri config edit`; `VISUAL` wins if both are set |
+| `JAVA_HOME`, `PATH` | Searched for Java when Mojang's runtime isn't available |
+| `RUST_LOG` | Log filter for debugging; overrides `-v` |
+| `COLUMNS` | Width of the progress bar if Kiri can't detect the terminal size |

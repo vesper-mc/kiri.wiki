@@ -1,1 +1,1 @@
-Documentation for **Kiri v0.1.0** · [Source](https://github.com/vesper-mc/kiri) · [Issues](https://github.com/vesper-mc/kiri/issues) · [MIT License](https://github.com/vesper-mc/kiri/blob/master/LICENSE)
+Documentation for **Kiri v0.1.1** · [Source](https://github.com/vesper-mc/kiri) · [Issues](https://github.com/vesper-mc/kiri/issues) · [MIT License](https://github.com/vesper-mc/kiri/blob/master/LICENSE)

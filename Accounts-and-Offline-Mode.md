@@ -1,20 +1,23 @@
 # Accounts and Offline Mode
 
-Kiri supports Microsoft account sign-in via the OAuth device-code flow as well as full offline play.
+Sign in with a Microsoft account, or play offline without one.
 
 ## Microsoft accounts
 
-Add a Microsoft account:
+Add an account, then switch to it:
 
 ```sh
 kiri account add
+kiri login Steve
 ```
 
-Kiri prints a verification URL and short code in stderr and waits for you to complete sign-in in your browser. Press `Ctrl+C` to cancel.
+`account add` prints a link and a short code. Open the link in your browser and sign in while Kiri waits, or press `Ctrl+C` to cancel. Adding an account doesn't switch to it, so run `kiri login <account>` afterwards.
+
+Kiri stores accounts encrypted, with a key tied to your computer. If you move your Kiri data to another computer, sign in again there.
 
 ### Custom client ID
 
-To use your own Microsoft/Azure application client ID instead of the default one, set `KIRI_MICROSOFT_CLIENT_ID`:
+To sign in through your own Microsoft (Entra) application, set `KIRI_MICROSOFT_CLIENT_ID`:
 
 ```sh
 KIRI_MICROSOFT_CLIENT_ID=your-client-id kiri account add
@@ -26,21 +29,23 @@ KIRI_MICROSOFT_CLIENT_ID=your-client-id kiri account add
 # List saved accounts
 kiri account list
 
-# Refresh saved Microsoft login(s) (all Microsoft accounts when omitted)
+# Refresh all Microsoft accounts, or one
 kiri account refresh
 kiri account refresh Steve
 
-# Remove one account (also logs out if it was active)
-kiri account remove Steve --yes
+# Remove one account
+kiri account remove Steve
 
-# Remove every saved account
-kiri account clear --yes
+# Remove every account (asks first)
+kiri account clear
 ```
+
+You rarely need `refresh`, because Kiri refreshes the active account when you launch. Removing the active account logs you out.
 
 ## Switching accounts and offline mode
 
 ```sh
-# Show current login state
+# Show the active account
 kiri login
 
 # Switch to a saved account
@@ -50,12 +55,12 @@ kiri login Steve
 kiri login offline
 ```
 
-When playing offline without an active account, Kiri uses `defaultUsername` from `config.json` (defaults to `Player`). See [Configuration and Files](Configuration-and-Files).
+Without an active account, you play as `Player`. To use another name, set `defaultUsername` in [`config.json`](Configuration-and-Files#configjson).
 
-## `--offline` and `--dry-run` behavior
+## How launching uses your account
 
-- `kiri launch <instance> --offline` returns an offline session for the active account's username (or `defaultUsername` / `Player`) and avoids hitting the network.
-- `kiri launch <instance> --dry-run` skips token refresh and prints `<hidden>` in place of the access token.
-- If a saved account fails to refresh due to a network/HTTP error during a normal launch, Kiri logs a warning and falls back to an offline session for that username.
+- **Normal launch:** Kiri refreshes the account if needed. If the sign-in servers can't be reached, it shows a warning and starts the game offline with the same name.
+- **`--offline`:** Kiri uses the active account's name but doesn't touch the network. The game files must already be downloaded, so launch once without the flag first.
+- **`--dry-run`:** Kiri doesn't refresh the account, and prints `<hidden>` instead of the access token.
 
-> **Early release note:** Microsoft sign-in uses the documented device-code flow, and live production sign-in testing is still ongoing in `v0.1.0`. If you hit an issue, please report it in the [issue tracker](https://github.com/vesper-mc/kiri/issues).
+> **Early release:** Microsoft sign-in is still being tested in `v0.1.1`. If it doesn't work for you, please report it in the [issue tracker](https://github.com/vesper-mc/kiri/issues).

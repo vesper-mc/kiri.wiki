@@ -1,6 +1,6 @@
 # Themes
 
-Kiri ships with `default` plus **26 built-in color palettes**, and supports custom JSON themes. The active theme is saved in `<data_dir>/theme.json` and applies to both the interactive shell and direct commands (when stdout/stderr is a TTY).
+Kiri has 27 built-in themes and supports your own as JSON files. Your choice is remembered and applies to the interactive shell and to direct commands. Output that goes to a file or another program has no colors.
 
 ## Commands
 
@@ -8,14 +8,14 @@ Kiri ships with `default` plus **26 built-in color palettes**, and supports cust
 # Show the active theme
 kiri theme
 
-# List all bundled and custom themes (with color swatches in a TTY)
+# List all themes with a color preview
 kiri theme list
 
-# Switch theme
+# Switch to a theme
 kiri theme catppuccin-mocha
 ```
 
-Theme names are matched case-insensitively.
+Upper and lower case don't matter in theme names.
 
 ## Built-in themes
 
@@ -33,13 +33,15 @@ Theme names are matched case-insensitively.
 
 ## Custom themes
 
-Add `.json` files inside `<data_dir>/themes/`. Kiri also generates `_example.json` there as a starting template (files starting with `_` or `.` are ignored when listing themes).
+1. Go to `<data_dir>/themes/`. See [Configuration and Files](Configuration-and-Files#data-directory) for its location.
+2. Copy `_example.json` to a new file, such as `my-theme.json`, and change the colors.
+3. Run `kiri theme my-theme`.
 
-The filename without `.json` becomes the theme name (e.g. `my-theme.json` → `kiri theme my-theme`). A custom theme with the same name as a bundled theme overrides it.
+The filename without `.json` is the theme's name. Kiri ignores files that start with `_` or `.`. A custom theme replaces a built-in theme with the same name.
 
-### JSON format
+### Colors
 
-All fields are optional camelCase `#RRGGBB` hex strings; omitted fields inherit from `default`:
+Every field is optional and takes a `#RRGGBB` color. Fields you leave out use the color from `default`:
 
 ```json
 {
@@ -54,10 +56,4 @@ All fields are optional camelCase `#RRGGBB` hex strings; omitted fields inherit 
   "warning": "#f9e2af",
   "error": "#f38ba8"
 }
-```
-
-Save to `<data_dir>/themes/my-theme.json`, then run:
-
-```sh
-kiri theme my-theme
 ```

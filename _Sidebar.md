@@ -6,6 +6,7 @@
 **Guides**
 - [Instances and Migration](Instances-and-Migration)
 - [Mods and Modpacks](Mods-and-Modpacks)
+- [Worlds and Game Files](Worlds-and-Game-Files)
 - [Backups](Backups)
 - [Accounts and Offline Mode](Accounts-and-Offline-Mode)
 - [Themes](Themes)
